@@ -1,0 +1,44 @@
+THIRD-PARTY NOTICES
+
+Project Ukiyo (the Ukiyo app) is Copyright (C) 2026 Roger E, under the GNU GPL version 3 with additional
+permissions and terms (LICENSE.txt, NOTICE.txt). The packaged app also contains the third-party software
+below. Each part is the work of its own authors and stays under its own licence, shown here; the full
+licence texts are in THIRD-PARTY-LICENSES.txt. Roger E does not own these parts and grants no rights in
+them beyond what their own licences give.
+
+Python 3.14.8 - Python Software Foundation License (PSF-2.0)  (https://www.python.org)
+absl-py 2.5.1 - Apache-2.0  (https://github.com/abseil/abseil-py/blob/main/CHANGELOG.md)
+bottle 0.13.5 - MIT  (http://bottlepy.org/)
+certifi 2026.11.20 - MPL-2.0  (https://github.com/certifi/python-certifi)
+cffi 2.1.1 - MIT-0  (https://cffi.readthedocs.io/)
+clr_loader 0.3.1 - MIT  (https://github.com/pythonnet/clr-loader)
+flatbuffers 25.12.19 - Apache 2.0  (https://google.github.io/flatbuffers/)
+mediapipe 1.3.0 - Apache 2.0  (https://github.com/google/mediapipe)
+numpy 2.5.5 - BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0  (https://numpy.org)
+opencv-contrib-python 4.14.0.94 - Apache 2.0  (https://github.com/opencv/opencv-python)
+proxy_tools 0.1.0 - MIT  (http://github.com/jtushman/proxy_tools)
+pycparser 3.12 - BSD-3-Clause  (https://github.com/eliben/pycparser)
+PyDirectInput 1.0.4 - MIT  (https://github.com/learncodebygaming/pydirectinput)
+pythonnet 3.2.1 - MIT  (https://pythonnet.github.io/)
+pywebview 6.2.1 - BSD License  (https://pywebview.flowrl.com/)
+typing_extensions 4.16.0 - PSF-2.0  (https://github.com/python/typing_extensions/issues)
+vgamepad 0.2.0 - MIT  (https://github.com/yannbouteiller/vgamepad)
+ViGEmClient.dll (inside vgamepad: the library that talks to the gamepad driver, not the driver itself) -
+  MIT, Copyright Nefarius Software Solutions e.U. and contributors  (https://github.com/nefarius/ViGEmClient)
+PyInstaller bootloader (the starter inside Ukiyo.exe) - GPL-2.0-or-later with the PyInstaller bootloader
+  exception, which allows it in programs under any licence  (https://pyinstaller.org)
+Microsoft Visual C++ runtime (VCRUNTIME140.dll, VCRUNTIME140_1.dll) - redistributed with Python under
+  Microsoft's terms for these runtime files
+
+Fonts bundled in the app (ui/fonts), both under the SIL Open Font License 1.1:
+Sen - Copyright 2015 The Sen Project Authors (https://github.com/philatype/Sen/)
+Shippori Mincho (subset: the glyphs of the Ukiyo wordmark only) - Copyright 2021 The Shippori Mincho Project
+Authors (https://github.com/fontdasu/ShipporiMincho)
+
+Not included in Ukiyo:
+- OpenCV's FFmpeg video-file plugin (opencv_videoio_ffmpeg) is left out of the build; Ukiyo only reads webcams.
+- MediaPipe model files (pose_landmarker_lite, gesture_recognizer) are downloaded on first run from Google's
+  official URLs and are provided by Google under their own terms (Apache 2.0, see Google's model cards).
+- The ViGEmBus gamepad driver (Nefarius Software Solutions) is not included and is not part of Ukiyo. Players
+  who want the Xbox-pad output install it themselves; Ukiyo only checks whether it is present. The vgamepad
+  package's bundled driver installer is removed from the build.

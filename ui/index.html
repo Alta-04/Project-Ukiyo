@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Ukiyo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+  // pick the theme before first paint (no flash); the saved setting refines it once the app is connected
+  document.documentElement.dataset.theme =
+    localStorage.getItem("ukiyo-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+</script>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<aside class="rail">
+  <div class="cartouche" aria-label="Ukiyo">
+    <span class="kanji" lang="ja" aria-hidden="true">浮世</span>
+    <span class="wordmark">Ukiyo</span>
+  </div>
+  <nav aria-label="Main">
+    <button data-view="games" class="active">Games</button>
+    <button data-view="playing">Playing</button>
+    <button data-view="gestures">Gestures</button>
+    <button data-view="make">Make your own</button>
+    <button data-view="community">Community</button>
+    <button data-view="developers">Developers <small class="beta">beta</small></button>
+    <button data-view="settings">Settings</button>
+  </nav>
+  <div class="rail-foot">
+    <div id="now" class="now off" title="What's playing"><i></i><span>Nothing playing</span></div>
+    <button id="theme-toggle" class="quiet" type="button" aria-label="Switch theme"></button>
+  </div>
+</aside>
+<div id="toast" role="status" hidden></div>
+
+<main>
+  <section id="view-setup" hidden>
+    <header class="page-head"><h1>Before you play</h1></header>
+    <p class="lede">Ukiyo turns your webcam into a game controller. Tracking runs on this PC; your video never leaves it.
+      It needs two tracking models from Google, downloaded once.</p>
+    <ul class="checks" id="setup-checks"></ul>
+    <div class="driver" id="setup-driver" hidden>
+      <p class="small">Games played with a controller, like Ghost of Tsushima, need a free virtual gamepad driver. It's
+        made by Nefarius Software Solutions, not by Ukiyo. Its maker no longer updates it, but its last version works
+        on Windows 10 and 11. Only get it from its official page.</p>
+      <div class="row"><button data-link="driver">Open the driver's official page</button></div>
+    </div>
+    <p class="small">Before you play: clear the space around you, stop if anything hurts, and know that online games
+      with anti-cheat may flag virtual input. Ukiyo is free software with no warranty; using it means you accept its
+      <button class="link" data-doc="disclaimer">disclaimer</button>.</p>
+    <div class="row"><button id="setup-run" class="primary">Download the models</button></div>
+    <p class="muted small" id="setup-log"></p>
+  </section>
+
+  <section id="view-games">
+    <header class="page-head">
+      <h1>Games</h1>
+      <div class="row"><button id="games-folder">Open the games folder</button></div>
+    </header>
+    <div id="games" class="tiles"></div>
+    <p class="signature">Project Ukiyo – by Roger (ロジャー)</p>
+  </section>
+
+  <section id="view-playing" hidden>
+    <header class="page-head">
+      <div><h1 id="session-title">Nothing playing</h1><span id="session-state" class="tag">idle</span></div>
+      <div class="row">
+        <button id="btn-calibrate" class="primary">Calibrate</button>
+        <button id="btn-pause">Pause</button>
+        <button id="btn-stop" class="danger">Stop</button>
+      </div>
+    </header>
+    <p class="lede" id="session-hint">Pick a game to start.</p>
+    <div class="notice" id="driver-notice" hidden><b>No gamepad driver.</b> This game plays as a controller, and
+      Windows doesn't have the virtual gamepad driver it needs, so its moves don't reach the game. Install the driver
+      (made by Nefarius Software Solutions, not by Ukiyo) from its official page, then press Play again.
+      <div class="row" style="margin-top:10px"><button data-link="driver">Open the driver's official page</button></div></div>
+    <div class="panels">
+      <div class="panel"><h2>Body</h2><div id="active" class="tags"></div></div>
+      <div class="panel"><h2>Hands</h2><div id="hands-now" class="tags"></div></div>
+      <div class="panel wide"><h2>Recent actions</h2><ol id="feed" class="feed"></ol></div>
+      <div class="panel full"><h2>What the script says</h2><pre id="output" class="output"></pre></div>
+    </div>
+    <p class="muted small" id="fps"></p>
+  </section>
+
+  <section id="view-gestures" hidden>
+    <header class="page-head">
+      <h1>Gestures</h1>
+      <button id="st-toggle" class="primary">Open the camera</button>
+    </header>
+    <p class="lede">Teach Ukiyo a hand pose of your own, like a claw or crossed fingers. Hold it for a few seconds
+      while Ukiyo watches, then any game script can use it just like a built-in gesture.</p>
+
+    <div id="studio" class="studio" hidden>
+      <div class="hands">
+        <figure class="hand-box" data-hand="Left"><svg viewBox="0 0 100 100" aria-hidden="true"></svg>
+          <figcaption><b>Left hand</b><span class="seen">Not in view</span></figcaption></figure>
+        <figure class="hand-box" data-hand="Right"><svg viewBox="0 0 100 100" aria-hidden="true"></svg>
+          <figcaption><b>Right hand</b><span class="seen">Not in view</span></figcaption></figure>
+      </div>
+      <form class="recorder" id="st-form">
+        <h2 id="st-form-title">Record a new gesture</h2>
+        <div class="rec-fields">
+          <label>Name <input id="st-name" maxlength="24" placeholder="claw" autocomplete="off"></label>
+          <label>Record with
+            <select id="st-hand"><option value="any">Whichever hand is in view</option>
+              <option value="Right">Right hand</option><option value="Left">Left hand</option></select></label>
+          <button class="primary" id="st-record" type="submit">Record</button>
+        </div>
+        <p class="muted small" id="st-help">After you press Record you get three seconds to get ready. Then hold the
+          pose for four seconds, turning your hand a little so Ukiyo learns it from more than one angle.
+          Either hand will work later.</p>
+        <div class="rec-live" id="st-live" hidden>
+          <span class="count" id="st-count">3</span>
+          <div class="rec-progress"><i id="st-bar"></i></div>
+          <span id="st-phase">Get ready</span>
+        </div>
+      </form>
+    </div>
+
+    <div id="st-wanted-wrap" hidden>
+      <h2>Your games want these</h2>
+      <ul id="st-wanted" class="wanted"></ul>
+    </div>
+    <h2>Your gestures</h2>
+    <div id="st-list" class="tiles"></div>
+    <h2>Built in</h2>
+    <p class="muted small" id="st-builtin"></p>
+  </section>
+
+  <section id="view-make" hidden>
+    <header class="page-head"><h1>Make your own</h1></header>
+    <p class="lede">Every game in Ukiyo is one short Python script. An AI can write one for any game: give it the
+      AI kit, tell it about your game, and add the script it writes with the <b>+</b> card.</p>
+    <ol class="steps">
+      <li><h2>Get the AI kit</h2>
+        <p>Ukiyo's core, the three games as examples, ready-made moves for sword, fighting, shooter, racing, bow
+          and flying games, and the reference the AI needs. Attach it to your chat: most AIs take the .zip; if
+          yours doesn't, drag in the files from the folder.</p>
+        <div class="row"><button id="kit-save" class="primary">Save the AI kit (.zip)</button>
+          <button id="kit-folder">Open it as a folder</button></div></li>
+      <li><h2>Copy the prompt</h2>
+        <p>Paste it into the chat with the kit attached, and fill in the part at the bottom: your game, its
+          controls, and how you'd like to play it.</p>
+        <div class="row"><button id="kit-prompt">Copy the prompt</button></div></li>
+      <li><h2>Add the script</h2>
+        <p>Save what the AI writes as a .py file (for example <code>elden_ring.py</code>), then add it.</p>
+        <div class="row"><button id="kit-add">Add a game script</button></div></li>
+      <li><h2>Play, then fix together</h2>
+        <p>Press Play. If it doesn't start or a move feels wrong, copy what the Playing page says (or describe
+          how it feels) back to the AI and ask for a fix. Add the new version with <b>+</b>: it replaces the old one.</p></li>
+    </ol>
+  </section>
+
+  <section id="view-community" hidden>
+    <header class="page-head">
+      <h1>Community</h1>
+      <div class="row"><button id="cm-refresh">Refresh the list</button></div>
+    </header>
+    <div class="notice"><b>Read this first.</b> Scripts are made by other people and can contain malicious code.
+      Players upload them and nobody checks them. Review them yourself or with an AI. Use at your own risk.</div>
+    <p class="lede">Game scripts shared by other players. Install one and it joins your games. Every download is
+      checked against the list before it's saved, and Ukiyo points out anything in a script worth a closer look.
+      To share one of yours: on its game card, <b>More</b>, <b>Share with the community</b>. Something wrong with a
+      script? Press its <b>Report</b> button: three reports hide it.</p>
+    <p class="muted small" id="cm-status"></p>
+    <div id="cm-empty" class="empty" hidden><p id="cm-empty-text"></p>
+      <button id="cm-to-settings" hidden>Open Settings</button></div>
+    <div id="cm-list" class="tiles"></div>
+  </section>
+
+  <section id="view-developers" hidden>
+    <header class="page-head">
+      <h1>Developers <small class="beta">beta</small></h1>
+    </header>
+    <div class="notice beta-note"><b>This page is in beta.</b> Ukiyo's code may still change between versions, so a game
+      built on it today might need small updates later.</div>
+    <p class="lede">Making your own game? Take Ukiyo's code and build on it, in any engine. It's the same engine every
+      game here runs on, in layers, with a guide and examples. Use the layers you need and do the rest your own way.</p>
+    <div class="row"><button id="dev-save" class="primary">Save Ukiyo's code (.zip)</button>
+      <button id="dev-open">Open it as a folder</button></div>
+    <h2>The layers</h2>
+    <ol class="steps">
+      <li><h2>Camera and tracking</h2>
+        <p>The webcam at 60 fps and MediaPipe body and hand tracking, turned into one plain frame per image.
+          Camera frames never leave this PC.</p></li>
+      <li><h2>Common moves</h2>
+        <p>Walk, sprint, jump, crouch, dodge, lean, head turn and tilt.</p></li>
+      <li><h2>Hands</h2>
+        <p>Built-in gestures, the gestures you record here, finger count, pointing, and holding a pose with both
+          hands.</p></li>
+      <li><h2>Toolbox</h2>
+        <p>Building blocks for moves of your own: speeds, distances, angles, "held for", "not again for".</p></li>
+      <li><h2>Outputs</h2>
+        <p>Keys and mouse, a virtual Xbox pad, or a small network message every frame.</p></li>
+      <li><h2>Engine</h2>
+        <p>Ties the layers together for short game scripts, the kind the Games page runs.</p></li>
+    </ol>
+    <h2>Use it in any engine</h2>
+    <div class="prose"><p>In Python, use the layers directly: the code comes with an example that does. In any other
+      engine, play the starter game: it sends one JSON object a frame over UDP to <code>127.0.0.1:5005</code>, and your
+      game reads it. It never leaves this PC and holds body moves only.</p></div>
+    <div class="row"><button id="dev-starter">Add the starter game</button></div>
+    <pre class="code">{"jump": false, "dodge_left": false, "dodge_right": false, "crouch": true,
+ "walking": false, "sprinting": false, "lean": -0.42, "head_turn": 0.1,
+ "head_pitch": 0.0, "left_hand": "", "right_hand": "Victory", "calibrated": true}</pre>
+    <div class="prose"><p>Listening for it in Python:</p></div>
+    <pre class="code">import json, socket
+s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM); s.bind(("127.0.0.1", 5005))
+while True:
+    moves = json.loads(s.recv(65536))
+    if moves.get("jump"): print("jump!")</pre>
+    <div class="prose"><p>Using Godot? The code includes a plugin that turns these fields into Input Map actions, with
+      a demo project.</p></div>
+  </section>
+
+  <section id="view-settings" hidden>
+    <header class="page-head"><h1>Settings</h1></header>
+    <h2>While playing</h2>
+    <div class="settings">
+      <label class="check"><input type="checkbox" id="set-overlay"> Show a small status window over the game</label>
+      <label class="check"><input type="checkbox" id="set-overlay-camera"> Show your camera in it (its Camera button switches this too)</label>
+      <label class="check"><input type="checkbox" id="set-camera-window"> Also open the big camera window, with the list of moves</label>
+      <label>Camera <select id="set-camera">
+        <option value="0">Camera 1 (usually the built-in one)</option><option value="1">Camera 2</option>
+        <option value="2">Camera 3</option><option value="3">Camera 4</option></select></label>
+    </div>
+    <h2>Game artwork</h2>
+    <div class="settings">
+      <label class="check"><input type="checkbox" id="set-covers"> Find artwork online for each game, by its name</label>
+      <p class="muted small" style="margin:-12px 0 0">Only the game's name is sent, to Steam's store search. Pictures
+        are saved on this PC only, in the user folder.</p>
+      <label>SteamGridDB key (optional)
+        <input type="password" id="set-sgdb" autocomplete="off" placeholder="Paste your own key for better artwork"></label>
+      <p class="muted small" style="margin:-12px 0 0">SteamGridDB has artwork for nearly every game, including ones that
+        aren't on Steam. Get a free key from your profile's API page at steamgriddb.com.</p>
+    </div>
+    <h2>Scripts you add</h2>
+    <div class="settings">
+      <label class="check"><input type="checkbox" id="set-warn"> Warn me the first time a script I added runs</label>
+      <label>Community list address
+        <input id="set-community" autocomplete="off" spellcheck="false" placeholder="Ukiyo's own list"></label>
+      <p class="muted small" style="margin:-12px 0 0">Leave it empty for Ukiyo's own list. To use another one, paste
+        the address of its index.json (https://...) or the path of a list on this PC.</p>
+    </div>
+    <h2>This PC</h2>
+    <ul class="checks" id="settings-checks"></ul>
+    <div class="driver" id="settings-driver">
+      <p class="small">Games played with a controller, like Ghost of Tsushima, need a free virtual gamepad driver. It's
+        made by Nefarius Software Solutions, not by Ukiyo. Its maker no longer updates it, but its last version works
+        on Windows 10 and 11. Only get it from its official page.</p>
+      <div class="row"><button data-link="driver">Open the driver's official page</button></div>
+    </div>
+    <h2>Ukiyo's folder</h2>
+    <p class="small">Everything Ukiyo has lives in one folder: the app, your games, gestures and settings, the tracking
+      models and the log. Move, back up or delete that folder as you like.</p>
+    <p class="small path" id="set-folder"></p>
+    <ul class="notes" id="settings-notes"></ul>
+    <div class="row"><button data-open="ukiyo">Open Ukiyo's folder</button>
+      <button data-open="logs">Open the log</button>
+      <button id="set-backup">Save a backup (.zip)</button></div>
+    <p class="muted small">The log notes what happened while Ukiyo was open (text only, never camera pictures). It stays
+      on this PC: attach it if you report a problem.</p>
+    <h2>Uninstall</h2>
+    <p class="small" id="un-intro">Removes Ukiyo and everything it saved from this PC. You can save your games, gestures and
+      settings to a .zip first.</p>
+    <div class="row"><button id="un-open" class="danger">Uninstall Ukiyo…</button></div>
+    <h2>About</h2>
+    <p class="small" id="about-version">Project Ukiyo</p>
+    <p class="small">© 2026 Roger E. Ukiyo is free software: you can share and change it under the GNU
+      General Public License version 3, with the additional permissions and terms in its notice (game scripts you
+      write may use any licence). It comes with <b>no warranty</b>. A paid commercial licence is also available.</p>
+    <div class="row"><button data-doc="licence">Licence</button> <button data-doc="notice">Notice</button>
+      <button data-doc="disclaimer">Disclaimer</button> <button data-doc="privacy">Privacy</button>
+      <button data-doc="third_party">Third-party software</button> <button data-doc="commercial">Commercial licence</button>
+      <button data-link="repo">Project page on GitHub</button></div>
+    <p class="muted small credit" id="credit">Game names and artwork belong to their respective owners. Project Ukiyo
+      is not affiliated with any game maker.</p>
+  </section>
+</main>
+
+<dialog id="help-dialog" class="wide">
+  <h2 id="help-title">Controls</h2>
+  <pre class="help" id="help-text"></pre>
+  <div class="row end"><button id="help-close" class="primary">Close</button></div>
+</dialog>
+
+<dialog id="more-dialog">
+  <h2 id="more-title">Game</h2>
+  <p class="muted small" id="more-cover-note"></p>
+  <div class="stack">
+    <button id="more-rename">Rename…</button>
+    <button id="more-picture">Use my own picture…</button>
+    <button id="more-auto">Use the automatic picture</button>
+    <button id="more-open">Open the script</button>
+    <button id="more-share">Share with the community…</button>
+    <button id="more-remove" class="danger">Remove from Ukiyo</button>
+  </div>
+  <div class="row end"><button id="more-close">Close</button></div>
+</dialog>
+
+<dialog id="share-dialog">
+  <h2>Share <span id="share-name">this game</span></h2>
+  <p>Your script goes on the Community page for anyone to download, under your GitHub name. It's added
+    automatically in a few minutes, and nobody checks it first.</p>
+  <ol class="small">
+    <li>Ukiyo copies the script and opens the upload form on GitHub in your browser (you need a free GitHub
+      account: sign up there if you don't have one).</li>
+    <li>Click in the box <b>The script</b> and press <b>Ctrl+V</b>.</li>
+    <li>Tick the three boxes and press <b>Create</b>. A robot answers on that page when your script is on the list.</li>
+  </ol>
+  <p class="muted small">Only share your own work, with no harmful code: everyone can read it. To update it, share
+    it again. To take it down, use Report on its Community card: your own report removes it at once.</p>
+  <div class="row end"><button id="share-cancel">Cancel</button>
+    <button id="share-go" class="primary">Copy and open GitHub</button></div>
+</dialog>
+
+<dialog id="rename-dialog">
+  <form method="dialog" id="rename-form">
+    <h2>Rename</h2>
+    <label>Name on the card <input id="rename-input" maxlength="60" autocomplete="off" spellcheck="false"></label>
+    <p class="muted small" id="rename-note"></p>
+    <div class="row end"><button type="button" id="rename-cancel">Cancel</button>
+      <button type="submit" class="primary" id="rename-ok">Rename</button></div>
+  </form>
+</dialog>
+
+<dialog id="warn-dialog">
+  <h2 id="warn-title">Before you play</h2>
+  <p id="warn-text"></p>
+  <div id="warn-flags-wrap" hidden><p class="small"><b>Worth a look in this script:</b></p>
+    <ul id="warn-flags" class="flags"></ul></div>
+  <label class="check small"><input type="checkbox" id="warn-skip"> Don't show this again</label>
+  <div class="row end" style="margin-top:18px"><button id="warn-cancel">Cancel</button>
+    <button id="warn-ok" class="primary">Play anyway</button></div>
+</dialog>
+
+<dialog id="code-dialog" class="wide code-dialog">
+  <h2 id="code-title">Script</h2>
+  <p class="small muted" id="code-sub"></p>
+  <div id="code-flags-wrap"><ul id="code-flags" class="flags"></ul></div>
+  <pre class="code-view" id="code-view"></pre>
+  <div class="row end" style="margin-top:18px"><button id="code-close">Close</button>
+    <button id="code-install" class="primary">Install</button></div>
+</dialog>
+
+<dialog id="missing-dialog">
+  <h2>Record a gesture first</h2>
+  <p id="missing-text"></p>
+  <div class="row end"><button id="missing-cancel">Not now</button>
+    <button id="missing-ok" class="primary">Record it</button></div>
+</dialog>
+<dialog id="uninstall-dialog">
+  <h2>Uninstall Ukiyo</h2>
+  <p>This removes Ukiyo from this PC: the app, your games, gestures and settings, and the downloaded tracking
+    models. It can't be undone.</p>
+  <label class="check small"><input type="checkbox" id="un-backup" checked> First save my games, gestures and settings
+    to a .zip</label>
+  <details class="small"><summary>What gets deleted</summary><ul class="paths" id="un-list"></ul></details>
+  <p class="muted small">The gamepad driver is a separate program, so it stays. To remove it as well, use Windows
+    Settings, Apps, Installed apps.</p>
+  <div class="row end" style="margin-top:18px"><button id="un-cancel">Cancel</button>
+    <button id="un-ok" class="danger">Uninstall</button></div>
+</dialog>
+<script src="app.js"></script>
+</body></html>

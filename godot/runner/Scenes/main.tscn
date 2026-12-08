@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://c1gepik1wm6m6"]
+
+[ext_resource type="Script" uid="uid://b88u1px6toqk5" path="res://runner/Scripts/ukiyo_runner_controller.gd" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://dc6it36n6nkb" path="res://runner/Scripts/ukiyo_track_manager.gd" id="2_bo1nx"]
+[ext_resource type="Script" uid="uid://cjbdee0fpcnv0" path="res://runner/Scripts/ukiyo_environment.gd" id="3_env01"]
+[ext_resource type="Script" uid="uid://8qjbv5htxm5a" path="res://runner/Scripts/ukiyo_day_night_cycle.gd" id="4_dnc01"]
+[ext_resource type="Script" path="res://runner/Scripts/ukiyo_weather_cycle.gd" id="5_wthr1"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ig7tw"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_0xm2m"]
+sky_material = SubResource("ProceduralSkyMaterial_ig7tw")
+
+[sub_resource type="Environment" id="Environment_h2yge"]
+background_mode = 2
+sky = SubResource("Sky_0xm2m")
+glow_enabled = true
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3kx7e"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_3kx7e"]
+
+[node name="Main" type="Node3D" unique_id=1183395173]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1674856080]
+environment = SubResource("Environment_h2yge")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=184012545]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=518106675]
+script = ExtResource("1_jjgbg")
+collision_shape_path = NodePath("CollisionShape3D")
+mesh_path = NodePath("CollisionShape3D/MeshInstance3D")
+camera_path = NodePath("CameraRig/Camera3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=1810458131]
+shape = SubResource("CapsuleShape3D_3kx7e")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player/CollisionShape3D" unique_id=1141838362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.305, 0)
+mesh = SubResource("CapsuleMesh_3kx7e")
+
+[node name="CameraRig" type="Node3D" parent="Player" unique_id=1305204625]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, 6.8)
+
+[node name="Camera3D" type="Camera3D" parent="Player/CameraRig" unique_id=88399450]
+transform = Transform3D(1, 0, 0, 0, 0.819152, 0.5735764, 0, -0.5735764, 0.819152, 0, 1.67, -2.145)
+fov = 85.0
+
+[node name="TrackManager" type="Node3D" parent="." unique_id=605801337]
+script = ExtResource("2_bo1nx")
+player_path = NodePath("../Player")
+
+[node name="Environment" type="Node3D" parent="." unique_id=605801338]
+script = ExtResource("3_env01")
+player_path = NodePath("../Player")
+
+[node name="DayNightCycle" type="Node3D" parent="." unique_id=605801339]
+script = ExtResource("4_dnc01")
+sun_path = NodePath("../DirectionalLight3D")
+world_environment_path = NodePath("../WorldEnvironment")
+player_path = NodePath("../Player")
+camera_path = NodePath("../Player/CameraRig/Camera3D")
+
+[node name="WeatherCycle" type="Node3D" parent="." unique_id=605801340]
+script = ExtResource("5_wthr1")
+world_environment_path = NodePath("../WorldEnvironment")
+camera_path = NodePath("../Player/CameraRig/Camera3D")
+camera_rig_path = NodePath("../Player/CameraRig")

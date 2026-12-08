@@ -1,0 +1,6 @@
+opencv-contrib-python>=4.10,<5
+mediapipe>=1.0.1
+numpy
+# only for the keyboard/mouse and gamepad outputs (Windows):
+pydirectinput
+vgamepad

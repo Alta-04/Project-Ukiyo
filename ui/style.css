@@ -1,0 +1,280 @@
+/* Project Ukiyo. Copyright (C) 2026 Roger E. SPDX-License-Identifier: GPL-3.0-only, with the additional permissions and terms in NOTICE.md */
+/* Ukiyo — sumi ink on paper. Monochrome, square, one thread of indigo (ai-iro). */
+
+/* Bundled fonts (SIL Open Font License, see fonts/*-OFL.txt). The brand face is a subset of Shippori Mincho
+   Medium holding only the glyphs of "浮世Ukiyo"; anything else falls through to the next font in --brand. */
+@font-face { font-family: "Sen"; src: url("fonts/Sen.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: "Ukiyo Mincho"; src: url("fonts/ShipporiMincho-brand.woff2") format("woff2");
+  font-weight: 500; font-display: block; }
+
+:root {
+  --paper: #f2f2ef;   --surface: #fafaf8;  --sunk: #e8e8e4;
+  --ink: #1d1d1b;     --ink-2: #4a4a46;    --muted: #74746f;  --line: #cdcdc7;  --line-strong: #1d1d1b;
+  --indigo: #2b4c7e;  --danger: #9b3b2e;
+  --on-ink: #f6f6f3;
+  --font: "Sen", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --brand: "Ukiyo Mincho", "Shippori Mincho", "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", "MS Mincho", serif;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --paper: #171716;   --surface: #1e1e1d;  --sunk: #252523;
+  --ink: #e9e9e5;     --ink-2: #c2c2bc;    --muted: #8e8e88;  --line: #383835;  --line-strong: #e9e9e5;
+  --indigo: #86a3cf;  --danger: #d9826f;
+  --on-ink: #171716;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; border-radius: 0; }
+[hidden] { display: none !important; }
+html { height: 100%; }
+body { min-height: 100%; margin: 0; display: grid; grid-template-columns: 112px minmax(0, 1fr); background: var(--paper); color: var(--ink);
+  font: 400 15px/1.55 var(--font); -webkit-font-smoothing: antialiased; }
+
+/* ---- rail -------------------------------------------------------------------------------------- */
+.rail { position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; border-right: 1px solid var(--line);
+  background: var(--surface); }
+.cartouche { margin: 18px 16px 22px; border: 1.5px solid var(--line-strong); outline: 1px solid var(--line-strong);
+  outline-offset: 3px; padding: 14px 0 10px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.kanji { font-family: var(--brand); font-weight: 500; font-size: 34px; line-height: 1; writing-mode: vertical-rl;
+  letter-spacing: .12em; }
+.wordmark { font-family: var(--brand); font-weight: 500; font-size: 15px; letter-spacing: .08em; }
+nav { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+nav button { all: unset; cursor: pointer; padding: 12px 16px 12px 18px; border-bottom: 1px solid var(--line);
+  color: var(--muted); font: 500 14px var(--font); position: relative; }
+nav button:hover { color: var(--ink); background: var(--sunk); }
+nav button.active { color: var(--ink); }
+nav button.active::before { content: ""; position: absolute; left: 6px; top: 50%; width: 5px; height: 5px;
+  margin-top: -2.5px; background: var(--indigo); }
+nav button:focus-visible { outline: 2px solid var(--indigo); outline-offset: -2px; }
+.rail-foot { margin-top: auto; padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 10px;
+  border-top: 1px solid var(--line); }
+.now { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+.now i { width: 8px; height: 8px; background: var(--indigo); }
+.now.off i { background: none; border: 1px solid var(--muted); }
+.quiet { border: 0; padding: 0; background: none; color: var(--muted); font-size: 12px; text-align: left; }
+.quiet:hover { color: var(--ink); background: none; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---- page -------------------------------------------------------------------------------------- */
+main { padding: 34px 48px 64px; max-width: 1120px; width: 100%; }
+.page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap;
+  padding-bottom: 18px; margin-bottom: 22px; border-bottom: 1px solid var(--line-strong); }
+h1 { margin: 0; font-size: 30px; line-height: 1.15; font-weight: 600; letter-spacing: -.012em; }
+h2 { margin: 30px 0 10px; font-size: 16px; font-weight: 600; letter-spacing: -.003em; }
+.lede { margin: 0 0 22px; max-width: 62ch; color: var(--ink-2); }
+.muted { color: var(--muted); } .small { font-size: 13px; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; } .end { justify-content: flex-end; }
+
+/* ---- controls ---------------------------------------------------------------------------------- */
+button { font: 500 14px var(--font); color: var(--ink); background: transparent; border: 1px solid var(--line-strong);
+  padding: 8px 15px; cursor: pointer; }
+button:hover { background: var(--sunk); }
+button:disabled { opacity: .35; cursor: default; background: transparent; }
+button.primary { background: var(--ink); color: var(--on-ink); }
+button.primary:hover { background: var(--ink-2); border-color: var(--ink-2); }
+button.primary:disabled { background: var(--ink); }
+button.danger { color: var(--danger); border-color: var(--line); }
+button.danger:hover { border-color: var(--danger); background: transparent; }
+:focus-visible { outline: 2px solid var(--indigo); outline-offset: 2px; }
+
+label { display: block; font-size: 13px; color: var(--ink-2); }
+input, select { display: block; width: 100%; margin-top: 6px; padding: 9px 10px; font: 400 15px var(--font);
+  color: var(--ink); background: var(--surface); border: 1px solid var(--line); }
+input:focus, select:focus { border-color: var(--ink); outline: none; box-shadow: inset 0 -2px 0 var(--indigo); }
+label.check { display: flex; gap: 10px; align-items: center; font-size: 15px; color: var(--ink); }
+input[type="checkbox"] { appearance: none; width: 16px; height: 16px; margin: 0; padding: 0; flex: none;
+  border: 1px solid var(--line-strong); background: var(--surface); display: grid; place-content: center; cursor: pointer; }
+input[type="checkbox"]::after { content: ""; width: 8px; height: 8px; background: var(--ink); transform: scale(0); }
+input[type="checkbox"]:checked::after { transform: scale(1); }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 720px; }
+.settings { display: grid; gap: 22px; max-width: 560px; }
+
+
+/* ---- tiles: boxes that share their borders, like panels in a print ------------------------------ */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.tile { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--surface);
+  padding: 20px 20px 18px; display: flex; flex-direction: column; min-height: 230px; }
+.tile h3 { margin: 0 0 6px; font-size: 19px; font-weight: 600; letter-spacing: -.01em; }
+.tile .about { margin: 0; color: var(--ink-2); font-size: 14px; }
+.facts { margin: 14px 0 18px; display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; font-size: 13px; }
+.facts dt { color: var(--muted); } .facts dd { margin: 0; }
+.facts .bad { color: var(--danger); }
+.tile .actions { margin-top: auto; display: flex; gap: 8px; }
+.tile .actions .primary { flex: 1; }
+.empty { padding: 28px 0; color: var(--muted); }
+
+/* ---- tags, checks ------------------------------------------------------------------------------ */
+.tag { display: inline-flex; align-items: center; gap: 7px; margin-top: 10px; padding: 2px 9px; font-size: 13px;
+  border: 1px solid var(--line); color: var(--muted); }
+.tag::before { content: ""; width: 6px; height: 6px; border: 1px solid currentColor; }
+.tag.running { color: var(--ink); border-color: var(--ink); } .tag.running::before { background: var(--indigo); border-color: var(--indigo); }
+.tag.paused { color: var(--ink); } .tag.error { color: var(--danger); border-color: var(--danger); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; min-height: 30px; }
+.tags span { padding: 3px 10px; font-size: 13px; border: 1px solid var(--line-strong); }
+.tags .none { border: 0; padding: 3px 0; color: var(--muted); }
+.checks { list-style: none; margin: 0 0 22px; padding: 0; border-top: 1px solid var(--line); max-width: 720px; }
+.checks li { display: flex; gap: 14px; align-items: baseline; padding: 11px 2px; border-bottom: 1px solid var(--line); }
+.checks i { flex: none; width: 9px; height: 9px; border: 1px solid var(--ink); position: relative; top: 1px; }
+.checks .ok i { background: var(--ink); } .checks .no i { border-color: var(--danger); } .checks .no { color: var(--ink-2); }
+
+/* ---- session ----------------------------------------------------------------------------------- */
+#view-session h1 { margin-bottom: 0; }
+.panels { display: grid; grid-template-columns: 1fr 1fr 2fr; border: 1px solid var(--line); background: var(--surface); }
+.panel { padding: 16px 18px 20px; min-height: 190px; } .panel + .panel { border-left: 1px solid var(--line); }
+.panel h2 { margin: 0 0 12px; font-size: 14px; color: var(--muted); font-weight: 500; }
+.feed { list-style: none; margin: 0; padding: 0; max-height: 300px; overflow: auto; font-size: 14px; }
+.feed li { display: grid; grid-template-columns: 74px 1fr; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.feed time { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 13px; }
+#fps { margin-top: 10px; font-variant-numeric: tabular-nums; }
+
+/* ---- gesture studio: two hand boxes drawn from landmarks (no video), and the recorder ------------ */
+.studio { border: 1px solid var(--line-strong); background: var(--surface); margin-bottom: 8px; }
+.hands { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); }
+.hand-box { margin: 0; padding: 14px 16px 12px; display: grid; grid-template-columns: 132px 1fr; gap: 16px; align-items: center; }
+.hand-box + .hand-box { border-left: 1px solid var(--line); }
+.hand-box svg { width: 132px; height: 132px; background: var(--paper); border: 1px solid var(--line); }
+.hand-box svg line { stroke: var(--ink); stroke-width: 1.6; stroke-linecap: square; }
+.hand-box svg circle { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; }
+.hand-box.match svg line { stroke: var(--indigo); }
+.hand-box figcaption { display: grid; gap: 4px; font-size: 14px; }
+.hand-box figcaption b { font-weight: 600; }
+.hand-box .seen { color: var(--muted); font-size: 13px; }
+.hand-box .yours { font-size: 15px; color: var(--indigo); font-weight: 600; }
+.recorder { padding: 16px 16px 18px; }
+.recorder h2 { margin: 0 0 10px; }
+.rec-fields { display: grid; grid-template-columns: minmax(160px, 1fr) minmax(200px, 1fr) auto; gap: 12px; align-items: end; }
+.rec-fields label { margin: 0; }
+.rec-live { display: grid; grid-template-columns: 64px 1fr 150px; gap: 16px; align-items: center; margin-top: 14px; }
+.rec-live .count { font-family: var(--brand); font-size: 46px; line-height: 1; text-align: center; font-variant-numeric: tabular-nums; }
+.rec-progress { height: 10px; border: 1px solid var(--line-strong); }
+.rec-progress i { display: block; height: 100%; width: 0; background: var(--indigo); }
+.tile .note { margin: 0 0 12px; font-size: 13px; color: var(--ink-2); }
+.tile select.tol { margin: 0 0 14px; }
+
+/* ---- game cards: a print in a frame. The cover is the picture, the rest is the caption -------------- */
+.tile.game { padding: 0; min-height: 0; }
+.cover { margin: 0; aspect-ratio: 460 / 215; border-bottom: 1px solid var(--line); background: var(--sunk);
+  overflow: hidden; position: relative; }
+.cover img, .cover svg { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cover svg .ink { fill: none; stroke: var(--ink); stroke-width: 1.4; }
+.cover svg .ink-fill { fill: var(--ink); }
+.cover svg .paper { fill: var(--sunk); stroke: var(--ink); stroke-width: 1.4; }
+.cover svg .sun { fill: var(--indigo); }
+.cover svg .bg { fill: var(--sunk); }
+.game .caption { padding: 16px 20px 18px; display: flex; flex-direction: column; flex: 1; }
+.game .about { min-height: 2.9em; }
+.game .facts { margin: 12px 0 16px; }
+.game.playing { outline: 1.5px solid var(--indigo); outline-offset: -1.5px; z-index: 1; }
+.game.playing .cover::after { content: "Playing"; position: absolute; left: 0; bottom: 0; padding: 3px 10px;
+  background: var(--indigo); color: var(--on-ink); font-size: 12px; font-weight: 600; }
+.game.broken .cover { opacity: .5; }
+
+/* the + card: an empty frame waiting for a print */
+button.tile.add-tile { font: inherit; text-align: left; cursor: pointer; border-top: 0; border-left: 0; padding: 0;
+  background: var(--paper); color: var(--ink); }
+button.tile.add-tile:hover { background: var(--surface); }
+.add-tile .plus { aspect-ratio: 460 / 215; display: grid; place-items: center;
+  margin: 10px 10px 0; border: 1px dashed var(--line-strong); }
+.add-tile .plus span { font-family: var(--brand); font-size: 64px; line-height: 1; font-weight: 500; }
+.add-tile .caption { padding: 16px 20px 18px; }
+.add-tile h3 { margin: 0 0 6px; font-size: 19px; font-weight: 600; letter-spacing: -.01em; }
+.add-tile p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+/* ---- dialogs with longer text ------------------------------------------------------------------- */
+dialog.wide { width: 620px; }
+dialog pre.help { white-space: pre-wrap; font: 400 13.5px/1.6 var(--font); background: var(--paper); border: 1px solid var(--line);
+  padding: 14px 16px; margin: 0 0 18px; max-height: 52vh; overflow: auto; }
+dialog .stack { display: grid; gap: 8px; margin: 6px 0 18px; }
+dialog .stack button { text-align: left; }
+dialog p { margin: 0 0 14px; }
+.notice { border: 1px solid var(--danger); border-left-width: 4px; padding: 12px 16px; margin: 0 0 22px; max-width: 72ch;
+  background: var(--surface); }
+.notice b { color: var(--danger); }
+
+/* ---- community: shared scripts, and reading one before installing it ----------------------------- */
+.shared.have .cover::after { content: "In your games"; position: absolute; left: 0; bottom: 0; padding: 3px 10px;
+  background: var(--surface); color: var(--ink); border-top: 1px solid var(--line); border-right: 1px solid var(--line);
+  font-size: 12px; font-weight: 600; }
+.empty p { margin: 0 0 12px; max-width: 62ch; }
+.flags { list-style: none; margin: 0 0 14px; padding: 0; border-top: 1px solid var(--line); max-height: 22vh; overflow: auto; }
+.flags li { display: grid; grid-template-columns: 64px 1fr; gap: 10px; padding: 6px 2px; border-bottom: 1px solid var(--line);
+  font-size: 13.5px; }
+.flags li[tabindex] { cursor: pointer; } .flags li[tabindex]:hover { background: var(--sunk); }
+.flags .ln { color: var(--danger); font-variant-numeric: tabular-nums; }
+dialog.code-dialog { width: min(880px, 92vw); }
+pre.code-view { margin: 0; height: 46vh; overflow: auto; padding: 10px 0; background: var(--paper); border: 1px solid var(--line);
+  font: 400 12.5px/1.55 ui-monospace, "Cascadia Mono", Consolas, monospace; counter-reset: ln; tab-size: 4; }
+pre.code-view .line { display: block; padding: 0 14px 0 0; white-space: pre; }
+pre.code-view .line::before { counter-increment: ln; content: counter(ln); display: inline-block; width: 4.2em;
+  padding-right: 1.2em; text-align: right; color: var(--muted); user-select: none; }
+pre.code-view .line.flag { background: color-mix(in srgb, var(--danger) 14%, transparent); }
+pre.code-view .line.flag::before { color: var(--danger); }
+
+/* ---- playing: the script's own output ----------------------------------------------------------- */
+.panel.full { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); }
+pre.output { margin: 0; max-height: 220px; overflow: auto; font: 400 12.5px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color: var(--ink-2); white-space: pre-wrap; }
+
+/* ---- developers / make your own ----------------------------------------------------------------- */
+pre.code { margin: 0 0 18px; max-width: 760px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line);
+  font: 400 13px/1.55 ui-monospace, "Cascadia Mono", Consolas, monospace; overflow: auto; }
+/* make your own: a numbered sequence, so the numbers are real */
+.steps { list-style: none; counter-reset: step; margin: 0; padding: 0; max-width: 760px; border-top: 1px solid var(--line); }
+.steps > li { counter-increment: step; display: grid; grid-template-columns: 56px 1fr; column-gap: 8px;
+  padding: 18px 0 20px; border-bottom: 1px solid var(--line); }
+.steps > li::before { content: counter(step); grid-row: 1 / span 3; font-family: var(--brand); font-size: 34px;
+  line-height: 1; color: var(--indigo); }
+.steps h2 { margin: 2px 0 6px; }
+.steps p { margin: 0 0 12px; color: var(--ink-2); max-width: 64ch; }
+.prose { max-width: 66ch; color: var(--ink-2); }
+.prose p { margin: 0 0 12px; }
+.wanted { list-style: none; margin: 0 0 8px; padding: 0; border-top: 1px solid var(--line); max-width: 720px; }
+.wanted li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 2px;
+  border-bottom: 1px solid var(--line); }
+.wanted li button { padding: 5px 12px; }
+.settings input[type="password"] { max-width: 420px; }
+.credit { margin-top: 34px; padding-top: 14px; border-top: 1px solid var(--line); max-width: 720px; }
+
+/* ---- dialog, toast ----------------------------------------------------------------------------- */
+dialog { background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); padding: 26px 28px; width: 440px; }
+dialog h2 { margin-top: 0; font-size: 20px; } dialog label { margin: 14px 0; }
+dialog::backdrop { background: rgba(20, 20, 19, .45); }
+#toast { position: fixed; right: 24px; bottom: 24px; max-width: 420px; padding: 11px 16px; background: var(--ink);
+  color: var(--on-ink); font-size: 14px; animation: rise .18s ease-out; }
+@keyframes rise { from { transform: translateY(6px); opacity: 0; } }
+
+@media (max-width: 1060px) { main { padding: 30px 32px 56px; } }
+@media (max-width: 860px) {
+  body { grid-template-columns: minmax(0, 1fr); } .rail { position: static; height: auto; flex-direction: row; align-items: stretch;
+    border-right: 0; border-bottom: 1px solid var(--line); overflow-x: auto; }
+  .cartouche .wordmark, .now span { display: none; } nav button { padding: 12px 14px; }
+  .cartouche { margin: 10px; padding: 8px; flex-direction: row; } .kanji { writing-mode: horizontal-tb; font-size: 22px; }
+  nav { flex-direction: row; border-top: 0; } nav button { border-bottom: 0; border-left: 1px solid var(--line); }
+  .rail-foot { flex-direction: row; border-top: 0; align-items: center; }
+  main { padding: 24px 20px; } .panels, .fields, .hands, .rec-fields { grid-template-columns: 1fr; }
+  .panel + .panel { border-left: 0; border-top: 1px solid var(--line); }
+}
+@media (prefers-reduced-motion: reduce) { #toast { animation: none; } }
+
+/* ---- beta: the Developers page may still change ------------------------------------------------- */
+small.beta { display: inline-block; margin-left: 6px; padding: 0 6px; border: 1px solid currentColor; color: var(--indigo);
+  font: 500 11px/16px var(--font); letter-spacing: 0.02em; vertical-align: 2px; }
+h1 small.beta { font-size: 13px; line-height: 20px; vertical-align: 6px; margin-left: 10px; }
+.notice.beta-note { border-color: var(--indigo); }
+.notice.beta-note b { color: var(--indigo); }
+
+/* ---- Settings: the driver, Ukiyo's folder, uninstall ------------------------------------------- */
+#view-setup .driver, #view-settings .driver { max-width: 720px; margin: 0 0 22px; }
+.driver p { margin: 0 0 10px; }
+.path { font-family: var(--mono, ui-monospace, Consolas, monospace); word-break: break-all; color: var(--ink-2); }
+.notes { list-style: none; margin: 0 0 14px; padding: 0; max-width: 720px; }
+.notes li { border-left: 3px solid var(--indigo); padding: 8px 12px; margin: 0 0 8px; font-size: 13px; }
+.notes li button { margin-left: 6px; }
+ul.paths { margin: 8px 0 0; padding-left: 18px; font-family: var(--mono, ui-monospace, Consolas, monospace);
+  font-size: 12px; word-break: break-all; max-height: 160px; overflow: auto; }
+details.small summary { cursor: pointer; margin: 0 0 4px; }
+main.goodbye { grid-column: 1 / -1; display: grid; place-content: center; min-height: 100vh; text-align: center; }
+button.link { border: 0; background: none; padding: 0; color: var(--indigo); text-decoration: underline; font: inherit; cursor: pointer; }
+.signature { margin: 56px 0 8px; font-family: "Sen", "Segoe UI", "Yu Gothic UI", "Meiryo", sans-serif; font-weight: 500;
+  font-size: 14px; letter-spacing: .04em;
+  color: var(--ink-2); text-align: center; }

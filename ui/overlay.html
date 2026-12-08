@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Ukiyo overlay</title>
+<script>
+  document.documentElement.dataset.theme =
+    localStorage.getItem("ukiyo-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+</script>
+<link rel="stylesheet" href="style.css">
+<style>
+  /* A small always-on-top panel shown while a game plays. It never takes focus: the game keeps the keyboard.
+     Its one control is the Camera button (a click doesn't move focus away from the game). */
+  html, body { height: 100%; overflow: hidden; }
+  body { display: block; font-size: 13px; line-height: 1.4; background: var(--surface); border: 1.5px solid var(--line-strong);
+    user-select: none; cursor: default; }
+  .ov-head { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-bottom: 1px solid var(--line); }
+  .ov-mark { font-family: var(--brand); font-weight: 500; font-size: 16px; line-height: 1; }
+  .ov-game { font-weight: 600; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ov-state { flex: none; font-size: 11px; color: var(--muted); }
+  .ov-state.running { color: var(--indigo); }
+  .ov-state.error { color: var(--danger); }
+  .ov-body { padding: 7px 10px; display: grid; gap: 5px; }
+  .ov-line { color: var(--muted); font-size: 12px; }
+  .ov-line.ok { color: var(--ink-2); }
+  .ov-tags { display: flex; flex-wrap: wrap; gap: 4px; min-height: 22px; }
+  .ov-tags span { border: 1px solid var(--line-strong); padding: 0 6px; font-size: 12px; }
+  .ov-tags span.none { border-color: var(--line); color: var(--muted); }
+  .ov-tags.hands span { border-style: dashed; }
+  .ov-cam { flex: none; font-size: 11px; padding: 1px 7px; border-color: var(--line); color: var(--muted); }
+  .ov-cam[aria-pressed="true"] { border-color: var(--line-strong); color: var(--ink); }
+  .ov-feed { position: relative; aspect-ratio: 4 / 3; background: #000; border-bottom: 1px solid var(--line); }
+  .ov-feed[hidden] { display: none; }
+  .ov-feed img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .ov-feed img:not([src]) { visibility: hidden; }
+  .ov-wait { position: absolute; inset: 0; display: grid; place-items: center; color: #8e8e88; font-size: 12px; }
+</style></head>
+<body class="pywebview-drag-region">
+  <div class="ov-head">
+    <span class="ov-mark" lang="ja" aria-hidden="true">浮</span>
+    <span class="ov-game" id="ov-game">Ukiyo</span>
+    <span class="ov-state" id="ov-state">Starting</span>
+    <button class="ov-cam" id="ov-cam" type="button" aria-pressed="true" title="Show or hide your camera">Camera</button>
+  </div>
+  <div class="ov-feed" id="ov-feed"><img id="ov-img" alt="Your camera with the skeleton Ukiyo sees"><span class="ov-wait" id="ov-wait">Waiting for the camera</span></div>
+  <div class="ov-body">
+    <div class="ov-line" id="ov-cal">Not calibrated yet</div>
+    <div class="ov-tags" id="ov-active"></div>
+    <div class="ov-tags hands" id="ov-hands"></div>
+  </div>
+<script>
+  const $ = (s) => document.querySelector(s);
+  const NICE = (s) => s.replace(/_/g, " ");
+  function tags(el, items, empty) {
+    el.replaceChildren(...(items.length ? items : [null]).map((t) => {
+      const s = document.createElement("span"); if (t === null) { s.className = "none"; s.textContent = empty; } else s.textContent = NICE(t); return s; }));
+  }
+  tags($("#ov-active"), [], "Still"); tags($("#ov-hands"), [], "No hands seen");
+  function showCamera(on) {
+    $("#ov-cam").setAttribute("aria-pressed", String(on)); $("#ov-feed").hidden = !on;
+    if (!on) { $("#ov-img").removeAttribute("src"); $("#ov-wait").hidden = false; }
+  }
+  window.ukiyoFeed = (jpg) => { if ($("#ov-feed").hidden) return; $("#ov-img").src = "data:image/jpeg;base64," + jpg; $("#ov-wait").hidden = true; };
+  $("#ov-cam").addEventListener("mousedown", (e) => e.stopPropagation());   // a click, not the start of a drag
+  $("#ov-cam").onclick = async () => { if (window.pywebview) showCamera(await pywebview.api.toggle_camera()); };
+  const askCamera = async () => showCamera(await pywebview.api.camera());
+  if (window.pywebview && window.pywebview.api && window.pywebview.api.camera) askCamera();
+  else window.addEventListener("pywebviewready", askCamera);
+  window.ukiyoEvent = (e) => {
+    if (e.event === "state") {
+      $("#ov-state").textContent = { starting: "Starting", running: "Running", paused: "Paused", stopped: "Stopped", error: "Problem" }[e.state] || e.state;
+      $("#ov-state").className = "ov-state " + e.state; if (e.game) $("#ov-game").textContent = e.game;
+    } else if (e.event === "status") {
+      if (e.game) $("#ov-game").textContent = e.game;
+      $("#ov-cal").textContent = e.calibrated ? `Calibrated, ${e.fps} fps` : "Not calibrated yet: stand still and hold your calibrate gesture";
+      $("#ov-cal").className = "ov-line" + (e.calibrated ? " ok" : "");
+      tags($("#ov-active"), e.active, "Still");
+      tags($("#ov-hands"), Object.entries(e.gestures).map(([h, l]) => h + " " + l), "No hands seen");
+    } else if (e.event === "calibrated") {
+      $("#ov-cal").textContent = "Calibrated"; $("#ov-cal").className = "ov-line ok";
+    } else if (e.event === "theme") {
+      if (e.theme) document.documentElement.dataset.theme = e.theme;
+    }
+  };
+</script>
+</body></html>

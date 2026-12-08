@@ -1,0 +1,53 @@
+
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Generated outputs
+build/
+dist/
+
+# Phase 0 additions
+recordings/
+models/
+legacy/media/
+*.mov
+*.mp4
+*.task
+
+# Phase 3
+user/
+
+# Phase 7
+dist/
+build/
+THIRD-PARTY-NOTICES.txt.tmp
+
+# Layer 10: Godot editor cache
+godot/.godot/
+*.import
+
+# Claude Code session settings (local only)
+.claude/
