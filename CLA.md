@@ -8,6 +8,7 @@ use it however you like.
 You accept this agreement once, by commenting `I have read CLA.md and I agree` on your first pull request
 (the pull request's description reminds you). It then covers every Contribution you submit to Project
 Ukiyo. The CLA bot records who agreed, when, and a link to the comment in `.github/cla-signatures.json`.
+A pull request is only merged once the bot has labelled it **CLA signed**.
 
 ## 1. Definitions
 
