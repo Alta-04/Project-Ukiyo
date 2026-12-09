@@ -15,9 +15,8 @@ network messages. Every game is one short Python script built on Ukiyo's core.
 ## The files you have
 
 - `REFERENCE.md`: **the API. Use only what it lists.** Read it first.
-- `examples/`: three finished, play-tested scripts. Copy their style.
-  `tsushima.py` (controller, sword fighting, its own swing moves), `minecraft.py` (keyboard and mouse),
-  `runner.py` (network game).
+- `examples/`: two finished, play-tested scripts. Copy their style.
+  `tsushima.py` (controller, sword fighting, its own swing moves), `minecraft.py` (keyboard and mouse).
 - `recipes/`: ready-made moves for kinds of games, built from the toolbox: `melee.py` (sword swings, block),
   `fighting.py` (punches, kicks, guard), `shooter.py` (finger gun, aiming, reload, throw, peek), `racing.py`
   (steering wheel, knee pedals, gear shift), `bow.py` (draw and loose), `flying.py` (glide, bank, flap, dive).

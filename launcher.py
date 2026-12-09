@@ -40,9 +40,9 @@ GODOT_PLUGIN = GODOT_DIR / "addons" / "ukiyo"
 GODOT_STARTER = GODOT_DIR / "godot_starter.py"
 SETTINGS_FILE = USER_DIR / "settings.json"
 # shipped with Ukiyo (no first-run warning, can't be removed). The runner is a demo for developers: it stays in the
-# source code and the AI kit, but the packaged app doesn't show it as a game.
+# source code, but the packaged app doesn't show it as a game or put it in the AI kit.
 BUILT_IN = ("tsushima", "minecraft") if core.FROZEN else ("tsushima", "minecraft", "runner")
-KIT_EXAMPLES = ("tsushima", "minecraft", "runner")      # the worked examples in the AI kit
+KIT_EXAMPLES = ("tsushima", "minecraft")      # the worked examples in the AI kit
 IMAGE_TYPES = (".png", ".jpg", ".jpeg", ".webp")
 MIME = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp"}
 
@@ -705,7 +705,7 @@ KIT_README = """Ukiyo AI kit (core {core}, script API {api})
 4. Press Play. If something goes wrong, copy what Ukiyo says back to the AI.
 
 REFERENCE.md   the API (the AI should read this first)
-examples/      the three games that come with Ukiyo
+examples/      the two games that come with Ukiyo
 recipes/       ready-made moves: melee, fighting, shooter, racing, bow, flying
 ukiyo_core.py  the engine (for reference: scripts use it, nobody edits it)
 

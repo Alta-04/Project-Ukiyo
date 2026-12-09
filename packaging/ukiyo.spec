@@ -58,11 +58,11 @@ datas += [
     (str(ROOT / "NOTICE.md"), "."),
     (str(ROOT / "COMMERCIAL.md"), "."),
 ]
-# The app's game cards: Tsushima and Minecraft. The runner is a developer demo: it ships only as an AI-kit example,
-# and its Godot project (godot/runner) stays in the source code.
+# The app's game cards and the AI kit's examples: Tsushima and Minecraft. The runner is a developer demo: it and
+# its Godot project (godot/runner) stay in the source code.
 for gid in ("tsushima", "minecraft"):
     datas.append((str(ROOT / "games" / f"{gid}.py"), "builtin_games"))
-for gid in ("tsushima", "minecraft", "runner"):
+for gid in ("tsushima", "minecraft"):
     datas.append((str(ROOT / "games" / f"{gid}.py"), "kit_examples"))
 godot = ROOT / "godot"
 for f in godot.rglob("*"):
