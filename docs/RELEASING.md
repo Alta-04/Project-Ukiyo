@@ -51,9 +51,12 @@ that was ever committed stays visible in history even after it's deleted.
    - Features: Issues on. Discussions optional.
    - Security: turn on **Private vulnerability reporting**, so security reports can come in privately.
    - Branch protection for `main` (optional): require pull requests, so nothing lands by accident.
-6. **Contributor licence agreement**: install CLA Assistant (https://cla-assistant.io, sign in with GitHub,
-   free). Paste `CLA.md` into a GitHub Gist, and link the `project-ukiyo` repo to that gist. Pull requests then
-   ask contributors to agree before you can merge.
+6. **Contributor licence agreement**: nothing to install. The repo's own CLA bot (`.github/workflows/cla.yml` and
+   `.github/cla.py`) asks each new contributor on their first pull request to comment `I have read CLA.md and I
+   agree`, records it in `.github/cla-signatures.json`, and sets a "CLA" check: don't merge a pull request while
+   that check is red. (Don't make it a required check in a ruleset: that would also block the bot saving
+   signatures to `main`.) If `CLA.md` ever changes, raise
+   its version and `CLA_VERSION` in `cla.py`.
 7. **A lawyer, once** (recommended before the first company deal): have `COMMERCIAL.md`, `CLA.md` and a
    commercial licence agreement template reviewed by an Indian lawyer familiar with software licensing.
 8. **Taxes**: money from commercial licences is income. Talk to a chartered accountant before the first payment.

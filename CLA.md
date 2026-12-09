@@ -5,8 +5,9 @@ paid commercial licences (`COMMERCIAL.md`). To do that, Roger E needs permission
 both ways. This agreement gives that permission. **You keep the copyright to your contribution** and can still
 use it however you like.
 
-You accept this agreement once, by commenting or clicking "I agree" when the CLA check asks on your first pull
-request. It then covers every Contribution you submit to Project Ukiyo.
+You accept this agreement once, by commenting `I have read CLA.md and I agree` on your first pull request
+(the CLA bot asks you to). It then covers every Contribution you submit to Project Ukiyo. The bot records
+who agreed, when, and a link to the comment in `.github/cla-signatures.json`.
 
 ## 1. Definitions
 
