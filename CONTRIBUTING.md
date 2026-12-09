@@ -28,8 +28,8 @@ helped, so its licence can be checked.
 
 ## Working on the code
 
-- Read `CLAUDE.md` first: it is the project plan and the rules (layer order, frozen core commands, what never
-  goes in a script).
+- Read [Rules and lessons](docs/HOW-IT-IS-BUILT.md#rules-and-lessons-for-working-on-the-code) first: frozen core
+  commands, what never goes in a script, and the lessons that keep the move detection working.
 - Windows, Python 3.14: `python -m venv .venv`, then `.venv\Scripts\python.exe -m pip install -r requirements-windows.txt`.
 - Run the app: `.venv\Scripts\python.exe launcher.py`.
 - Check before sending: `.venv\Scripts\python.exe ukiyo_core.py --selftest`, and `--check` on any game script you

@@ -29,7 +29,7 @@ No separate repo is needed for "the build": the built zip and installer go on `p
 and anyone can rebuild them from the code with `packaging\build.py`.
 
 **Never put in a public repo:** `legacy\` (it contains photos of your hands in `legacy\dataset\` and old
-experiments), `recordings\`, `models\`, `user\`, `dist\`, `build\`, `.venv\`, `.claude\`, any `.env` file, and
+experiments), `recordings\`, `models\`, `user\`, `dist\`, `build\`, `.venv\`, `.claude\`, `CLAUDE.md` (the private working notes), any `.env` file, and
 the private repo's history. The public repo starts with a **fresh history** (one first commit), because anything
 that was ever committed stays visible in history even after it's deleted.
 

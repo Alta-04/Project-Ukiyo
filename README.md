@@ -115,8 +115,8 @@ python -m venv .venv
 ```
 
 Test a game script without a game: `.venv\Scripts\python.exe ukiyo_core.py --check games\minecraft.py`.
-Build the app: see [How Ukiyo is built](docs/HOW-IT-IS-BUILT.md). The project plan and rules are in `CLAUDE.md`;
-contributing (with the contributor licence agreement) in [CONTRIBUTING.md](CONTRIBUTING.md).
+Build the app: see [How Ukiyo is built](docs/HOW-IT-IS-BUILT.md). The rules and lessons for working on the code are
+[there too](docs/HOW-IT-IS-BUILT.md#rules-and-lessons-for-working-on-the-code); contributing (with the contributor licence agreement) in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Status
 
