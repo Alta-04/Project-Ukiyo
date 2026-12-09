@@ -58,6 +58,8 @@ that was ever committed stays visible in history even after it's deleted.
    label.** It reacts to comments only: GitHub blocks `pull_request_target` by default since December 2026, so
    the bot can't greet new pull requests itself. If `CLA.md` ever changes, raise its version and `CLA_VERSION` in
    `cla.py`.
+   **The bot writes `.github/cla-signatures.json` straight to the public repo:** it isn't in your private
+   copy, so when you copy a new version into the public repo, never delete or overwrite that file.
 7. **A lawyer, once** (recommended before the first company deal): have `COMMERCIAL.md`, `CLA.md` and a
    commercial licence agreement template reviewed by an Indian lawyer familiar with software licensing.
 8. **Taxes**: money from commercial licences is income. Talk to a chartered accountant before the first payment.
