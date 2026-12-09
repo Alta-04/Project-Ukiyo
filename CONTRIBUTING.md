@@ -18,9 +18,10 @@ keep the credit, mark your changes, keep it GPL).
 ## The contributor licence agreement
 
 Project Ukiyo is offered under the GPL-3.0 and also under paid commercial licences (`COMMERCIAL.md`). For that to
-work, every contribution must be licensed to the maintainer under `CLA.md`. You keep your copyright. On your first
-pull request, the CLA bot asks you to agree: reply with the comment `I have read CLA.md and I agree`. That
-covers all your future pull requests. Pull requests aren't merged until the "CLA" check is green.
+work, every contribution must be licensed to the maintainer under `CLA.md`. You keep your copyright. To agree,
+comment `I have read CLA.md and I agree` on your pull request (its description reminds you). The first time,
+the CLA bot records it; it covers all your future pull requests, where the same comment just marks them.
+Pull requests are only merged once the bot has labelled them **CLA signed**.
 
 Only submit work you wrote yourself, or work you have the right to submit and whose licence you name. Don't
 paste code from other projects, Stack Overflow answers or AI tools without saying so: say which tool or source

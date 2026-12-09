@@ -1,19 +1,15 @@
-# The CLA bot: asks a pull request's author to agree to CLA.md once, records it, and sets the "CLA" check.
-# See .github/cla.py. Safe for pull requests from forks: it uses no other actions, never downloads the pull
-# request's code (only cla.py from this repository's default branch), and comment text is only read from
-# GitHub's event file.
+# The CLA bot: when a pull request's author comments "I have read CLA.md and I agree", it records the agreement
+# (the first time) and labels the pull request "CLA signed". See .github/cla.py.
+# Safe for pull requests from forks: it uses no other actions, never downloads the pull request's code (only cla.py
+# from this repository's default branch), and comment text is only read from GitHub's event file.
 name: cla
 on:
-  pull_request_target:
-    types: [opened, reopened, synchronize]
   issue_comment:
     types: [created]
 permissions: {}
 jobs:
   cla:
-    if: >-
-      github.event_name == 'pull_request_target' ||
-      (github.event.issue.pull_request && contains(github.event.comment.body, 'I have read CLA.md and I agree'))
+    if: github.event.issue.pull_request && contains(github.event.comment.body, 'I have read CLA.md and I agree')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     concurrency:
@@ -22,10 +18,9 @@ jobs:
     permissions:
       contents: write        # read cla.py, save .github/cla-signatures.json
       pull-requests: write   # comment on the pull request
-      issues: write
-      statuses: write        # the "CLA" check
+      issues: write          # the "CLA signed" label
     steps:
-      - name: Check the agreement
+      - name: Record the agreement
         run: |
           gh api "repos/$GH_REPO/contents/.github/cla.py?ref=$BRANCH" -H "Accept: application/vnd.github.raw" > "$RUNNER_TEMP/cla.py"
           python3 "$RUNNER_TEMP/cla.py" "$GITHUB_EVENT_PATH"

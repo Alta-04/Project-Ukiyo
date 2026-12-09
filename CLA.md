@@ -6,8 +6,8 @@ both ways. This agreement gives that permission. **You keep the copyright to you
 use it however you like.
 
 You accept this agreement once, by commenting `I have read CLA.md and I agree` on your first pull request
-(the CLA bot asks you to). It then covers every Contribution you submit to Project Ukiyo. The bot records
-who agreed, when, and a link to the comment in `.github/cla-signatures.json`.
+(the pull request's description reminds you). It then covers every Contribution you submit to Project
+Ukiyo. The CLA bot records who agreed, when, and a link to the comment in `.github/cla-signatures.json`.
 
 ## 1. Definitions
 

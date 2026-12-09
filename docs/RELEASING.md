@@ -51,12 +51,13 @@ that was ever committed stays visible in history even after it's deleted.
    - Features: Issues on. Discussions optional.
    - Security: turn on **Private vulnerability reporting**, so security reports can come in privately.
    - Branch protection for `main` (optional): require pull requests, so nothing lands by accident.
-6. **Contributor licence agreement**: nothing to install. The repo's own CLA bot (`.github/workflows/cla.yml` and
-   `.github/cla.py`) asks each new contributor on their first pull request to comment `I have read CLA.md and I
-   agree`, records it in `.github/cla-signatures.json`, and sets a "CLA" check: don't merge a pull request while
-   that check is red. (Don't make it a required check in a ruleset: that would also block the bot saving
-   signatures to `main`.) If `CLA.md` ever changes, raise
-   its version and `CLA_VERSION` in `cla.py`.
+6. **Contributor licence agreement**: nothing to install. Every pull request opens with a note
+   (`.github/pull_request_template.md`) asking the contributor to comment `I have read CLA.md and I agree`. The
+   repo's own CLA bot (`.github/workflows/cla.yml` and `.github/cla.py`) then records it the first time in
+   `.github/cla-signatures.json` and labels the pull request **CLA signed**. **Only merge pull requests with that
+   label.** It reacts to comments only: GitHub blocks `pull_request_target` by default since December 2026, so
+   the bot can't greet new pull requests itself. If `CLA.md` ever changes, raise its version and `CLA_VERSION` in
+   `cla.py`.
 7. **A lawyer, once** (recommended before the first company deal): have `COMMERCIAL.md`, `CLA.md` and a
    commercial licence agreement template reviewed by an Indian lawyer familiar with software licensing.
 8. **Taxes**: money from commercial licences is income. Talk to a chartered accountant before the first payment.

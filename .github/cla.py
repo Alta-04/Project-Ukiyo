@@ -1,13 +1,14 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """The CLA bot (run by .github/workflows/cla.yml). Never runs or reads code from a pull request.
 
-A pull request opens -> if its author hasn't agreed to CLA.md yet, the bot comments once and the "CLA" check fails.
-The author comments "I have read CLA.md and I agree" -> the bot records it in .github/cla-signatures.json (who, when,
-which pull request, a link to the comment) and the check turns green. One agreement covers all their future pull
-requests. The repository owner and bots don't need to sign.
+Every pull request opens with a note (.github/pull_request_template.md): comment "I have read CLA.md and I agree".
+When the pull request's author does, the bot records it the first time in .github/cla-signatures.json (who, when,
+which pull request, a link to the comment), replies, and puts the label "CLA signed" on the pull request. Later pull
+requests: the same comment just adds the label. The maintainer merges only pull requests with that label.
 
-It uses no other actions and no git: everything it knows comes from GitHub's event file, and it reads and writes
-through GitHub's API with the gh command (always on this repository's default branch).
+It only reacts to comments (GitHub blocks pull_request_target by default since December 2026). It uses no other
+actions and no git: what it knows comes from GitHub's event file, and it reads and writes through GitHub's API
+with the gh command (always on this repository's default branch).
 """
 import base64
 import json
@@ -20,8 +21,8 @@ from pathlib import Path
 PHRASE = "I have read CLA.md and I agree"
 CLA_VERSION = "1.0"
 SIGNATURES = ".github/cla-signatures.json"
+LABEL = "CLA signed"
 MARKER = "<!-- ukiyo-cla-bot -->"
-CONTEXT = "CLA"
 
 
 class Failed(Exception):
@@ -46,16 +47,11 @@ class GitHub:
     def pull(self, number: int) -> dict:
         return json.loads(gh(f"repos/{self.repo}/pulls/{number}"))
 
-    def comments(self, number: int) -> list:
-        pages = json.loads(gh("--paginate", "--slurp", f"repos/{self.repo}/issues/{number}/comments"))
-        return [c for page in pages for c in page]
-
     def comment(self, number: int, body: str) -> None:
         gh("-X", "POST", f"repos/{self.repo}/issues/{number}/comments", data={"body": body})
 
-    def status(self, sha: str, state: str, description: str) -> None:
-        gh("-X", "POST", f"repos/{self.repo}/statuses/{sha}",
-           data={"state": state, "context": CONTEXT, "description": description[:140]})
+    def label(self, number: int) -> None:
+        gh("-X", "POST", f"repos/{self.repo}/issues/{number}/labels", data={"labels": [LABEL]})
 
     def load(self) -> tuple[list, str | None]:
         """The signatures and the file's version (None if there is no file yet)."""
@@ -79,49 +75,22 @@ def signed(signatures: list, user_id: int) -> bool:
     return any(s.get("id") == user_id for s in signatures)
 
 
-def exempt(user: dict, owner: str) -> bool:
-    return user.get("type") == "Bot" or user.get("login", "").lower() == owner.lower()
-
-
-def ask_text(login: str, repo: str) -> str:
-    return (f"{MARKER}\nThanks for your pull request, @{login}! Before it can be merged, please read the "
-            f"[contributor licence agreement](https://github.com/{repo}/blob/HEAD/CLA.md). You keep the copyright "
-            f"to your work; it lets Project Ukiyo use it under the GPL and its commercial licence.\n\n"
-            f"To agree, reply with exactly this comment:\n\n```\n{PHRASE}\n```\n\n"
-            f"You only do this once: it covers all your future pull requests.\n\n"
-            f"---\n*I'm the CLA bot. Agreements are listed in `{SIGNATURES}`.*")
-
-
-def check(api: GitHub, pr: dict, owner: str, signatures: list) -> str:
-    """Set the CLA check on a pull request; ask once if its author hasn't agreed. Returns the state."""
-    user, sha, number = pr["user"], pr["head"]["sha"], pr["number"]
-    if exempt(user, owner):
-        api.status(sha, "success", "No agreement needed (maintainer or bot)")
-        return "success"
-    if signed(signatures, user["id"]):
-        api.status(sha, "success", f"{user['login']} agreed to the CLA")
-        return "success"
-    api.status(sha, "failure", f'Waiting for @{user["login"]} to comment "{PHRASE}"')
-    if not any(MARKER in (c.get("body") or "") for c in api.comments(number)):
-        api.comment(number, ask_text(user["login"], api.repo))
-    return "failure"
-
-
 def agreed(body: str) -> bool:
     return PHRASE.lower() in " ".join((body or "").split()).lower()
 
 
-def record(api: GitHub, entry: dict) -> list:
-    """Add a signature, retrying if someone else saved at the same moment. Returns the saved list."""
+def record(api: GitHub, entry: dict) -> None:
+    """Add a signature, retrying if someone else saved at the same moment."""
+    last = None
     for _ in range(4):
         signatures, version = api.load()
         if signed(signatures, entry["id"]):
-            return signatures
+            return
         signatures.append(entry)
         try:
             api.save(signatures, version, f"CLA {entry['cla_version']} agreed by {entry['login']} "
                                           f"(pull request #{entry['pull_request']})")
-            return signatures
+            return
         except Failed as e:
             last = e
     raise last
@@ -129,14 +98,7 @@ def record(api: GitHub, entry: dict) -> list:
 
 def main(event_path: str) -> int:
     event = json.loads(Path(event_path).read_text(encoding="utf-8"))
-    repo = os.environ["GH_REPO"]
-    owner = repo.split("/")[0]
-    api = GitHub(repo, event["repository"]["default_branch"])
-
-    if "pull_request" in event and "comment" not in event:       # pull_request_target: opened / new commits
-        print("check:", check(api, event["pull_request"], owner, api.load()[0]))
-        return 0
-
+    api = GitHub(os.environ["GH_REPO"], event["repository"]["default_branch"])
     issue, comment = event.get("issue") or {}, event.get("comment") or {}
     if "pull_request" not in issue or not agreed(comment.get("body")):
         print("not an agreement on a pull request")
@@ -146,14 +108,18 @@ def main(event_path: str) -> int:
     if who["id"] != pr["user"]["id"]:
         print("only the pull request's author can agree for it")       # others agree on their own pull requests
         return 0
-    signatures = api.load()[0]
-    if not signed(signatures, who["id"]) and not exempt(who, owner):
-        signatures = record(api, {"login": who["login"], "id": who["id"], "cla_version": CLA_VERSION,
-                                  "date": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                                  "pull_request": pr["number"], "comment": comment.get("html_url", "")})
-        api.comment(pr["number"], f"{MARKER}\nThanks, @{who['login']}: your agreement is recorded. "
-                                  f"It covers all your future pull requests too.")
-    print("check:", check(api, pr, owner, signatures))
+    if signed(api.load()[0], who["id"]):
+        reply = (f"@{who['login']}, you've already agreed to the CLA: this pull request is marked "
+                 f"**{LABEL}**.")
+    else:
+        record(api, {"login": who["login"], "id": who["id"], "cla_version": CLA_VERSION,
+                     "date": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                     "pull_request": pr["number"], "comment": comment.get("html_url", "")})
+        reply = (f"Thanks, @{who['login']}: your agreement to the CLA is recorded, and this pull request is marked "
+                 f"**{LABEL}**. On your future pull requests, the same comment just adds the label.")
+    api.label(pr["number"])
+    api.comment(pr["number"], f"{MARKER}\n{reply}")
+    print("signed:", who["login"])
     return 0
 
 
