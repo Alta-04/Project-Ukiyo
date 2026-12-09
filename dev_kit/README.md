@@ -65,7 +65,6 @@ legal advice; `NOTICE.md` decides):
 - **Your game imports or includes `ukiyo_core.py`** (layers 1 to 6 in your own Python program, like
   `examples/use_the_layers.py`): your program is based on Ukiyo, so if you share it, share it under the GPL with
   its source code, keep the credit "Based on Project Ukiyo by Roger E (https://github.com/Alta-04/project-ukiyo)",
-  and mark your changes. For a closed-source product, buy a commercial licence: email
-  rogerworksofficial@gmail.com (see `COMMERCIAL.md`).
+  and mark your changes. For a closed-source product, buy a commercial licence (how: `COMMERCIAL.md`).
 - **The examples here** (`examples/`) may be copied into your own work under any terms (permission B).
 - Using it privately, without sharing it, has no conditions.

@@ -8,7 +8,7 @@
 > `git checkout full-app-backup` brings it back, and pieces are copied from it where noted.
 > All layers (0-11) built. Roger has played Tsushima with it and most things work; he chose to skip the remaining
 > live tests. **Release prep (2026-12-09):** public name "Project Ukiyo" (the app window says "Ukiyo"), by Roger E,
-> contact rogerworksofficial@gmail.com. Licence decided: GPL-3.0-only + paid commercial licence (dual licensing), with
+> contact email only in COMMERCIAL.md and SECURITY.md (Roger's call). Licence decided: GPL-3.0-only + paid commercial licence (dual licensing), with
 > section-7 permissions/terms in `NOTICE.md` (game scripts any licence, examples copyable, programs that only talk to
 > Ukiyo are separate; keep the credit, mark changes, no rights to the names), `CLA.md` for contributors, Godot plugin
 > MIT. Legal/docs: README, NOTICE, COMMERCIAL, TRADEMARKS, CLA, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, PRIVACY,

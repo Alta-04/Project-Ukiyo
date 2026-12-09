@@ -17,4 +17,5 @@ encouraging cheating in online games that forbid it.
 The maintainer may edit or remove comments, code, issues and scripts, and may block anyone who doesn't follow
 this code, for as long as needed.
 
-Report a problem privately to rogerworksofficial@gmail.com. Reports are kept confidential as far as possible.
+Report a problem with GitHub's **Report content** option (in the ... menu of any comment or issue), or
+privately to the address in [SECURITY.md](SECURITY.md). Reports are kept confidential as far as possible.

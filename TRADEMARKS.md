@@ -12,7 +12,7 @@ the name, brand or logo of something else (additional term 3 in `NOTICE.md`).
 - Writing about, reviewing, streaming, teaching or making videos about Ukiyo.
 - Unchanged copies of the official release, with its name and logo as they are.
 
-## Ask first (rogerworksofficial@gmail.com)
+## Ask first (how to reach Roger: [COMMERCIAL.md](COMMERCIAL.md))
 
 - Naming your own app, fork, product, company, domain or account "Ukiyo", "Project Ukiyo" or something
   easily confused with them.

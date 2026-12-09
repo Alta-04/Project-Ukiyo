@@ -1,6 +1,6 @@
 # Project Ukiyo
 
-![Project Ukiyo: play games with your body, using just your webcam](docs/images/banner.png)
+![Project Ukiyo: play games with your body, using just your webcam](docs/images/ukiyo-banner.png)
 
 **Play games with your body, using just your webcam.** Walk, sprint, jump, crouch, dodge, lean, turn your head,
 swing your arms and make hand gestures, and Ukiyo turns them into game input: keyboard and mouse, a virtual Xbox

@@ -71,4 +71,4 @@ LICENCE, IN SHORT (not legal advice; LICENSE.txt and NOTICE.txt decide)
   not affiliated with any game maker.
 
 CONTACT
-  rogerworksofficial@gmail.com    Problems: https://github.com/Alta-04/project-ukiyo/issues
+  Problems: https://github.com/Alta-04/project-ukiyo/issues

@@ -69,4 +69,4 @@ still be credited: contributors are listed in the project's history.
 ---
 
 *This agreement is written for a small open source project and has not been reviewed by a lawyer yet. If you
-represent a company and need changes, email rogerworksofficial@gmail.com before contributing.*
+represent a company and need changes, get in touch first (the address is in [COMMERCIAL.md](COMMERCIAL.md)).*

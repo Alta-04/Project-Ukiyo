@@ -68,4 +68,4 @@ checks are hints, not a guarantee (`SECURITY.md`).
 This disclaimer may be updated with new versions of Ukiyo. The version that comes with your copy of Ukiyo
 applies to it.
 
-Contact: rogerworksofficial@gmail.com
+Questions: https://github.com/Alta-04/Project-Ukiyo/issues

@@ -1,7 +1,7 @@
 # Project Ukiyo: copyright and licence notice
 
 Project Ukiyo (the app is called "Ukiyo"): a webcam full-body game controller.
-Copyright (C) 2026 Roger E. Contact: rogerworksofficial@gmail.com
+Copyright (C) 2026 Roger E.
 
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU General
 Public License as published by the Free Software Foundation, version 3 of the License only ("GPL-3.0-only"),

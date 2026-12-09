@@ -60,4 +60,4 @@ permission and supervision, because of the camera and because of the space neede
 
 ## Contact
 
-Questions: rogerworksofficial@gmail.com
+Questions: https://github.com/Alta-04/Project-Ukiyo/issues
