@@ -123,6 +123,4 @@ contributing (with the contributor licence agreement) in [CONTRIBUTING.md](CONTR
 Ukiyo 1.0 is complete and works. It is **looked after occasionally**, so issues and pull requests may wait a long
 time. You're welcome to fork it and carry it on yourself, under the licence above.
 
-## Contact
-
-rogerworksofficial@gmail.com · Security problems: [SECURITY.md](SECURITY.md) · Conduct: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+Security problems: [SECURITY.md](SECURITY.md) · Conduct: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
