@@ -18,23 +18,46 @@ The app is called **Ukiyo**. Each game is one short Python script, and you can m
 
 Many webcam motion-control projects turn a few body moves into keyboard presses for one game. Ukiyo goes further:
 
-- **A real virtual Xbox controller, not just keys.** Your body drives analogue sticks and triggers: lean to steer
-  the left stick, turn your head to move the camera smoothly. That means games built for a controller (like Ghost
-  of Tsushima) work, and it plays alongside your real controller instead of replacing it. Keyboard and mouse
-  output is there too.
+- **A real virtual Xbox controller, not just keys.** A key is only on or off; a controller's sticks and triggers
+  have every step in between. So with Ukiyo, leaning a little steers a little and leaning more steers more,
+  turning your head moves the camera smoothly instead of in jerks, and holding a pose holds a trigger.
+  Moves feel closer to your real body, games built for a controller (like Ghost of Tsushima) work, and games usually
+  show their controller button prompts. It plays alongside your real controller instead of replacing
+  it. Keyboard and mouse output is there too, for games that need it.
 - **Your whole body and your hands, together.** Walk, sprint, jump, crouch, dodge, lean, head turn and arm swings,
   plus hand gestures, finger counts and pointing, all at the same time.
 - **Your own hand poses.** Record any pose (a claw, crossed fingers…) in a few seconds and use it in any game, just
   like the built-in gestures.
 - **One app for any game.** Each game is one short script on a shared core. The AI kit lets an AI write a script
   for a game you choose, so you don't need to program.
+- **A community list built into the app** (see [The community list](#the-community-list) below): find, install,
+  update and share game scripts without leaving Ukiyo.
+- **Test a script before you trust it.** Try any script on made-up moves without a game (`--check`), see what it
+  would press without pressing anything (`--try`), or have Ukiyo point out anything worth a closer look (`--scan`).
 - **Hands-free.** Calibrate and quit with held two-hand gestures, so you never need the keyboard mid-game.
-- **Community scripts in one click.** Install scripts other players shared, checked against the list's checksum
-  before they're saved, or share yours from the app.
+- **Safe to stop.** Each game runs on its own, so a broken script can't crash the app, and every key and button
+  is let go when a game stops or fails.
 - **For developers too.** Every move is also sent over the network to your own game, with a ready-made Godot
   plugin.
 - **Private.** Everything runs on your PC; your camera picture never leaves it.
-- **A real Windows app.** An installer or a portable folder; no Python or setup needed.
+- **A real Windows app.** An installer or a portable folder; no Python or setup needed. Free and open source.
+
+## The community list
+
+Players share their game scripts in a separate public repository,
+**[Ukiyo-Community](https://github.com/Alta-04/Ukiyo-Community)**, and Ukiyo's **Community** page shows that list:
+
+- **Install in one click.** A script joins your games like any other. Each download is checked against the
+  list's checksum before it's saved, so a file changed after it was listed is refused, and Ukiyo shows you the
+  code first.
+- **Share in one click.** On a game's card: **More**, **Share with the community**. A robot tests it and lists it,
+  usually within minutes, under your GitHub name, so you get the credit.
+- **Updates.** When an author shares a new version, the Community page offers the update, and your old copy is
+  kept.
+- **The community looks after it.** Anyone can report a script; three reports hide it. The list runs itself.
+
+Community scripts are made by other people and **nobody checks them**: read the list's
+[terms of use](https://github.com/Alta-04/Ukiyo-Community#terms-of-use) before installing one.
 
 ## Download and start
 
