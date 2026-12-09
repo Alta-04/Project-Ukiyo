@@ -32,7 +32,8 @@ Email **rogerworksofficial@gmail.com** with:
 - how you'll distribute it (sold, given away, built into hardware, internal only...) and roughly how many
   copies or users.
 
-You'll get a reply with a price and a written licence agreement. Prices depend on the use; small studios and
+You'll get a reply with a price and a written licence agreement. Ukiyo is looked after occasionally, so the
+reply can take weeks or a few months. Prices depend on the use; small studios and
 individual developers can expect a fair, small fee. Nothing is licensed until both sides sign an agreement;
 this page is information, not an offer.
 

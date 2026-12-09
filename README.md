@@ -120,7 +120,11 @@ Build the app: see [How Ukiyo is built](docs/HOW-IT-IS-BUILT.md). The rules and 
 
 ## Status
 
-Ukiyo 1.0 is complete and works. It is **looked after occasionally**, so issues and pull requests may wait a long
-time. You're welcome to fork it and carry it on yourself, under the licence above.
+Ukiyo 1.0 is complete and works. It is **looked after occasionally** (sometimes months apart), so issues and pull
+requests may wait a long time. You're welcome to fork it and carry it on yourself, under the licence above: keep
+the credit "Based on Project Ukiyo by Roger E" and mark your changes ([NOTICE.md](NOTICE.md)).
+
+Official downloads come only from this repository's [Releases page](https://github.com/Alta-04/project-ukiyo/releases).
+A copy offered anywhere else isn't from Roger E.
 
 Security problems: [SECURITY.md](SECURITY.md) · Conduct: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)

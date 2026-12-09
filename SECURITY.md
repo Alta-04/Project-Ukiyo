@@ -6,9 +6,9 @@ If you find a security problem in Project Ukiyo (for example a way for a communi
 a downloaded file or a web page to do something it shouldn't), please email **rogerworksofficial@gmail.com**
 with "Ukiyo security" in the subject. Don't open a public issue until it's fixed.
 
-Include what you found, how to reproduce it, and which version (Settings shows it). You'll get a reply as soon
-as possible; this is a one-person project, so allow a few days. You'll be credited in the release notes if you
-want to be.
+Include what you found, how to reproduce it, and which version (Settings shows it). Ukiyo is looked after
+occasionally by one person, so a reply can take weeks or a few months. Please keep the problem private until
+then. You'll be credited in the release notes if you want to be.
 
 ## What Ukiyo protects, and what it can't
 

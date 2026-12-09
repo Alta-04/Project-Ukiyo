@@ -1,0 +1,12 @@
+# Where things go. Project Ukiyo is looked after occasionally (sometimes months apart).
+blank_issues_enabled: true
+contact_links:
+  - name: A security problem
+    url: https://github.com/Alta-04/Project-Ukiyo/blob/main/SECURITY.md
+    about: Please don't open a public issue. SECURITY.md says how to report it privately.
+  - name: A community script (share, report, or something wrong with one)
+    url: https://github.com/Alta-04/Ukiyo-Community
+    about: Community scripts live in the Ukiyo-Community repository and its robot handles them.
+  - name: A commercial licence
+    url: https://github.com/Alta-04/Project-Ukiyo/blob/main/COMMERCIAL.md
+    about: How to ask for a licence to use Ukiyo in closed-source software.
