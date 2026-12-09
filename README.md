@@ -14,6 +14,28 @@ The app is called **Ukiyo**. Each game is one short Python script, and you can m
 
 ---
 
+## What makes Ukiyo different
+
+Many webcam motion-control projects turn a few body moves into keyboard presses for one game. Ukiyo goes further:
+
+- **A real virtual Xbox controller, not just keys.** Your body drives analogue sticks and triggers: lean to steer
+  the left stick, turn your head to move the camera smoothly. That means games built for a controller (like Ghost
+  of Tsushima) work, and it plays alongside your real controller instead of replacing it. Keyboard and mouse
+  output is there too.
+- **Your whole body and your hands, together.** Walk, sprint, jump, crouch, dodge, lean, head turn and arm swings,
+  plus hand gestures, finger counts and pointing, all at the same time.
+- **Your own hand poses.** Record any pose (a claw, crossed fingers…) in a few seconds and use it in any game, just
+  like the built-in gestures.
+- **One app for any game.** Each game is one short script on a shared core. The AI kit lets an AI write a script
+  for a game you choose, so you don't need to program.
+- **Hands-free.** Calibrate and quit with held two-hand gestures, so you never need the keyboard mid-game.
+- **Community scripts in one click.** Install scripts other players shared, checked against the list's checksum
+  before they're saved, or share yours from the app.
+- **For developers too.** Every move is also sent over the network to your own game, with a ready-made Godot
+  plugin.
+- **Private.** Everything runs on your PC; your camera picture never leaves it.
+- **A real Windows app.** An installer or a portable folder; no Python or setup needed.
+
 ## Download and start
 
 1. Go to the [Releases page](https://github.com/Alta-04/project-ukiyo/releases) and download either:
