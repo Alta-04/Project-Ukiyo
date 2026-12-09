@@ -1,5 +1,7 @@
 # Project Ukiyo
 
+![Project Ukiyo: play games with your body, using just your webcam](docs/images/banner.png)
+
 **Play games with your body, using just your webcam.** Walk, sprint, jump, crouch, dodge, lean, turn your head,
 swing your arms and make hand gestures, and Ukiyo turns them into game input: keyboard and mouse, a virtual Xbox
 controller, or messages to your own game. It works alongside a normal controller; it doesn't have to replace it.
@@ -7,6 +9,8 @@ controller, or messages to your own game. It works alongside a normal controller
 The app is called **Ukiyo**. Each game is one short Python script, and you can make your own with an AI's help.
 
 > Windows 10 or 11 (64-bit) and a webcam. Free and open source (GPL-3.0). By Roger E.
+
+![Ukiyo's Games page: a card for each game, with Play, Controls and More](docs/images/games.png)
 
 ---
 
@@ -40,6 +44,14 @@ More: [Install, update, move and uninstall](docs/INSTALL.md) · [FAQ and problem
 - Keyboard and mouse games need nothing extra.
 
 ## Using Ukiyo
+
+| Record your own hand poses | Make a game script with an AI |
+| --- | --- |
+| ![The Gestures page: recorded poses and the built-in ones](docs/images/gestures.png) | ![The Make your own page: the AI kit in four steps](docs/images/make.png) |
+
+![The Community page: scripts shared by players, each with Install, View code and Report (example list)](docs/images/community.png)
+
+<sub>Screenshots use example scripts. Game names belong to their respective owners.</sub>
 
 - **Games**: one card per game script. Press Play, stand back so your whole body is in view, and calibrate with
   the game's calibrate gesture (shown under Controls). A small window over the game shows your camera and what

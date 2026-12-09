@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Project Ukiyo banner</title>
+<!-- The source of banner.png (1280x640, also GitHub's social preview). To remake it, open this file in
+     Edge and take a 1280x640 screenshot, e.g. msedge --headless=new --window-size=1280,640 --screenshot=banner.png banner.html -->
+<style>
+  @font-face { font-family: "Sen"; src: url("../../ui/fonts/Sen.woff2") format("woff2"); font-weight: 400 800; }
+  @font-face { font-family: "Ukiyo Mincho"; src: url("../../ui/fonts/ShipporiMincho-brand.woff2") format("woff2"); font-weight: 500; }
+  :root { --paper: #171716; --ink: #e9e9e5; --ink-2: #c2c2bc; --muted: #8e8e88; --line: #383835; --indigo: #86a3cf; }
+  html, body { margin: 0; width: 1280px; height: 640px; overflow: hidden; background: var(--paper); }
+  .stage { position: relative; width: 1280px; height: 640px; }
+  svg.art { position: absolute; inset: 0; }
+  .cartouche { position: absolute; left: 96px; top: 150px; width: 150px; padding: 26px 0 20px; display: flex;
+    flex-direction: column; align-items: center; gap: 22px; color: var(--ink);
+    border: 2.5px solid var(--ink); outline: 1.5px solid var(--ink); outline-offset: 6px; background: var(--paper); }
+  .kanji { font-family: "Ukiyo Mincho", serif; font-weight: 500; font-size: 82px; line-height: 1;
+    writing-mode: vertical-rl; letter-spacing: .1em; }
+  .wordmark { font-family: "Ukiyo Mincho", serif; font-weight: 500; font-size: 30px; letter-spacing: .08em; }
+  .words { position: absolute; left: 318px; top: 178px; width: 560px; font-family: "Sen", sans-serif; color: var(--ink); }
+  h1 { margin: 0; font-size: 72px; font-weight: 700; letter-spacing: -.01em; line-height: 1; }
+  .tag { margin: 26px 0 0; font-size: 31px; line-height: 1.3; color: var(--ink-2); font-weight: 400; }
+  .small { margin: 30px 0 0; font-size: 21px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="stage">
+  <svg class="art" viewBox="0 0 1280 640" xmlns="http://www.w3.org/2000/svg" id="art">
+    <g id="waves"></g>
+    <!-- a player mid-jump, drawn the way Ukiyo sees a body: bones and tracked points -->
+    <g fill="none" stroke="#e9e9e5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".92">
+      <path d="M1006 240 L1080 232"/>
+      <path d="M1006 240 L962 192"/>
+      <path d="M962 192 L942 130"/>
+      <path d="M1080 232 L1124 178"/>
+      <path d="M1124 178 L1150 116"/>
+      <path d="M1006 240 L1022 352"/>
+      <path d="M1080 232 L1066 348"/>
+      <path d="M1022 352 L1066 348"/>
+      <path d="M1022 352 L986 404"/>
+      <path d="M986 404 L1012 474"/>
+      <path d="M1066 348 L1092 430"/>
+      <path d="M1092 430 L1068 506"/>
+      <path d="M1043 236 L1047 210"/>
+      <circle cx="1048" cy="180" r="29"/>
+    </g>
+    <g fill="#86a3cf">
+      <circle cx="1006" cy="240" r="8"/>
+      <circle cx="1080" cy="232" r="8"/>
+      <circle cx="962" cy="192" r="8"/>
+      <circle cx="1124" cy="178" r="8"/>
+      <circle cx="942" cy="130" r="8"/>
+      <circle cx="1150" cy="116" r="8"/>
+      <circle cx="1022" cy="352" r="8"/>
+      <circle cx="1066" cy="348" r="8"/>
+      <circle cx="986" cy="404" r="8"/>
+      <circle cx="1012" cy="474" r="8"/>
+      <circle cx="1092" cy="430" r="8"/>
+      <circle cx="1068" cy="506" r="8"/>
+    </g>
+    <circle cx="1196" cy="84" r="30" fill="#86a3cf" opacity=".9"/>
+  </svg>
+  <div class="cartouche"><span class="kanji">浮世</span><span class="wordmark">Ukiyo</span></div>
+  <div class="words">
+    <h1>Project Ukiyo</h1>
+    <p class="tag">Play games with your body,<br>using just your webcam.</p>
+    <p class="small">Free and open source, for Windows.</p>
+  </div>
+</div>
+<script>
+  // seigaiha (the wave pattern of Ukiyo's card art) along the bottom: rows drawn top to bottom so each covers the last
+  const g = document.getElementById("waves"), NS = "http://www.w3.org/2000/svg", R = 30;
+  for (let row = 0, y = 566; y < 700; row++, y += R * 0.5) {
+    for (let x = (row % 2 ? R : 0) - R; x < 1280 + R; x += R * 2) {
+      for (const [r, fill] of [[R, "#171716"], [R * 0.72, "none"], [R * 0.44, "none"], [R * 0.16, "none"]]) {
+        const c = document.createElementNS(NS, "circle");
+        c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", r);
+        c.setAttribute("fill", fill); c.setAttribute("stroke", "#3a3a37"); c.setAttribute("stroke-width", "2");
+        g.append(c);
+      }
+    }
+  }
+</script>
+</body>
+</html>
